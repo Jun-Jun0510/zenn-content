@@ -3,7 +3,7 @@ title: "🥞ロボットの関節はなぜパンケーキなのか ── トル
 emoji: "🥞"
 type: "tech"
 topics: ["robotics", "motor", "hardware", "python", "mujoco"]
-published: false
+published: true
 ---
 
 ## はじめに：ロボットの膝に、どら焼きが入っている
