@@ -121,6 +121,21 @@ Microsoft・OpenAI・NVIDIAの論文は、揺れやすい周波数を次のよ�
 ロボットエンジニア向けに言いかえると、電力網は「巨大な柔軟関節」です。AIのクラスタは、そこに矩形波のトルク指令を入れ続けるモータのようなものです。ロボットの柔軟関節に、共振周波数の近くで矩形波を入れたらどうなるかを想像すると、電力会社が心配する理由がわかると思います（筆者の見立て）。
 :::
 
+### 電力網は、時間の長さごとに別の仕組みで合わせている
+
+電力網は、発電と需要のずれを、時間の長さごとに別の仕組みで埋めています。NERCの資料の区分をまとめると、次のようになります（[NERC Balancing and Frequency Control, 2021年](https://www.nerc.com/comm/RSTC_Reliability_Guidelines/Reference_Document_NERC_Balancing_and_Frequency_Control.pdf)、表1.1）。
+
+| 時間の長さ | 誰がどう合わせるか | ロボットの制御で言うと（筆者の見立て） |
+|---|---|---|
+| 0〜12秒 | 発電機の慣性。回転のはずみが、何もしなくても吸う | 腕の慣性 |
+| 10〜60秒 | 一次調整。調速機（ガバナ）が蒸気や水の量を変える | 速度ループ |
+| 1〜10分 | 二次調整。中央からの指令（AGC）で発電所の出力を合わせる | 位置ループ |
+| 10分〜数時間 | 三次調整と予備力。発電所の運転を入れ替える | 軌道の計画 |
+
+よく見る「1日の需要曲線」は、いちばん下の段のさらに外側、需要の予測に合わせて発電の計画を立てる話です。これはAIが来ても変わりません。AIのゆれは、その曲線の上に乗る**1秒前後の細かい波**です。
+
+0.2〜3 Hz、つまり周期が0.3〜5秒のゆれは、表のいちばん上の段にしか入りません。調速機が動き出すより速いので、受け止めるのは発電機の慣性と、送電線や軸の「ばね」だけです。ロボットで言えば、電流・速度・位置のループを重ねた制御で、速度ループより速い外乱を入れられ続けている状態です。外側のループは追いつけず、腕の慣性と関節のねじれが揺れを受けることになります（筆者の見立て）。
+
 ## 計算2：ゆれはどの周波数に入るか
 
 矩形波は、基本の周波数（ここでは0.5 Hz）だけでなく、その整数倍の周波数（高調波）も含みます。角が鋭いほど、高い周波数まで成分が残ります。
@@ -575,5 +590,6 @@ GPU 1 台・1 周期で 403 J（NVIDIA の 65 J の 6.2 倍）
 - [NERC, "Incident Review: Considering Simultaneous Voltage-Sensitive Load Reductions," 2025年1月](https://nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf)
 - [Morgan Lewis, "NERC Alert Moves Data Centers From Emerging Risks to Planning Obligations," 2026年5月12日](https://www.morganlewis.com/blogs/powerandpipes/2026/05/nerc-alert-moves-data-centers-from-emerging-risks-to-planning-obligations)
 - [Davis Wright Tremaine, "NERC Signals Rare Level 3 Alert on Large Loads and Data Centers," 2026年5月](https://www.dwt.com/blogs/energy--environmental-law-blog/2026/05/nerc-level-3-alert-large-loads-data-centers)
+- [NERC, "Balancing and Frequency Control" Reference Document, 2021年5月](https://www.nerc.com/comm/RSTC_Reliability_Guidelines/Reference_Document_NERC_Balancing_and_Frequency_Control.pdf)
 - [ERCOT, "Trending Topic: Ride-Through," 2026年7月](https://www.ercot.com/files/docs/2026/07/28/ERCOT-Trending-Topic-Ride-Through.pdf)
 - [Canary Media, "xAI has quietly built a massive battery at its Memphis data center hub," 2026年9月11日](https://www.canarymedia.com/articles/batteries/xai-massive-battery-memphis-data-center)
