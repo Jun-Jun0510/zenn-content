@@ -3,7 +3,8 @@ title: "🔋ロボットはなぜ48Vなのか ── 電線と感電と半導体
 emoji: "🔋"
 type: "tech"
 topics: ["robotics", "powerelectronics", "battery", "hardware", "python"]
-published: false
+published: true
+published_at: 2026-12-22 12:00
 ---
 
 ## はじめに：脚ロボットの電池は、なぜか60 Vの手前で止まる
