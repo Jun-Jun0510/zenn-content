@@ -3,7 +3,8 @@ title: "⚙️ギア比を上げると、ロボットは蹴られても逃げら
 emoji: "⚙️"
 type: "tech"
 topics: ["robotics", "motor", "hardware", "python", "mujoco"]
-published: false
+published: true
+published_at: 2026-12-25 12:00
 ---
 
 ## はじめに：トルクが足りないなら、ギアを足せばいい？
