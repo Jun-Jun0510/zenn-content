@@ -6,6 +6,10 @@ topics: ["robotics", "motor", "hardware", "python", "mujoco"]
 published: true
 ---
 
+動画でも見られます（6分46秒）。
+
+@[youtube](whHTe8Jp2vU)
+
 ## はじめに：ロボットの膝に、どら焼きが入っている
 
 4足ロボットや人型ロボットの脚を分解すると、関節から出てくるモータは、たいてい**平たい円盤**です。MITの小型4足ロボット「Mini Cheetah」の関節は、直径96 mm・厚さ40 mmの円盤に、モータと減速機がまるごと入っています（[Katz 2018](https://dspace.mit.edu/handle/1721.1/118671)）。手のひらに乗るどら焼きくらいの形です。
