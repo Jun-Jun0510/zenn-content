@@ -8,7 +8,7 @@ published: true
 
 動画でも見られます（6分46秒）。
 
-@[youtube](whHTe8Jp2vU)
+@[youtube](qR-MdlBfWWM)
 
 ## はじめに：ロボットの膝に、どら焼きが入っている
 
