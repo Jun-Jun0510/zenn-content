@@ -3,7 +3,8 @@ title: "🏭AIデータセンターは発電所を何基食べるのか ── �
 emoji: "🏭"
 type: "tech"
 topics: ["ai", "datacenter", "energy", "パワーエレクトロニクス", "python"]
-published: false
+published: true
+published_at: "2026-12-29 12:00"
 ---
 
 ## はじめに：テキサスに「過去最大の5倍の電気をくれ」という申請が来ている
