@@ -7,6 +7,10 @@ published: true
 published_at: "2026-12-29 12:00"
 ---
 
+動画でも見られます（7分19秒）。
+
+@[youtube](yj58pQVtcOo)
+
 ## はじめに：テキサスに「過去最大の5倍の電気をくれ」という申請が来ている
 
 テキサスの大部分に電気を送る電力網（ERCOT）には、2026年の夏の時点で**約474 GW**ぶんの「大口の需要をつなぎたい」という申請が来ていました。約9割がデータセンターです（州知事の書簡、[Utility Dive](https://www.utilitydive.com/news/texas-hits-pause-data-center-interconnections/827046/)）。2025年末には233 GWだったので、半年あまりで倍になっています（[Utility Dive](https://www.utilitydive.com/news/ercots-large-load-queue-jumped-almost-300-last-year/808820/)）。
