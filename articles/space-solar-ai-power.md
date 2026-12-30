@@ -3,7 +3,8 @@ title: "☀️宇宙で発電すれば、AIの電気は安くなるのか ──
 emoji: "☀️"
 type: "tech"
 topics: ["space", "datacenter", "solar", "ai", "パワーエレクトロニクス"]
-published: false
+published: true
+published_at: "2027-01-01 12:00"
 ---
 
 ## はじめに：太陽は、宇宙のほうがよく当たる
