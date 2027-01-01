@@ -3,7 +3,8 @@ title: "🔌電圧が下がると、AIデータセンターはなぜ消えるの
 emoji: "🔌"
 type: "tech"
 topics: ["gpu", "datacenter", "energy", "パワーエレクトロニクス", "python"]
-published: false
+published: true
+published_at: "2027-01-12 12:00"
 ---
 
 ## はじめに：一瞬の電圧低下のあと、3,800 MWが消えた
