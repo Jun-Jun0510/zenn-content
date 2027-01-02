@@ -247,15 +247,15 @@ Microchipの技術記事によると、1 m³あたりで扱える電力はこう
 
 重さでも似た話があります。ABBが電車用に作ったSSTの試作機は、冷却まで入れて4,500 kgで1.2 MW。1 kgあたり約0.27 kWです（筆者の計算）。ABBが書いている当時の「変圧器＋整流器」は1 kgあたり0.2〜0.35 kVAなので、その範囲の中に収まってしまいます（[ABB](https://library.e.abb.com/public/fc192d38056fa3b3c12579f20055483b/11-17%201m211_EN_72dpi.pdf)。こちらの数字に冷却が入っているかは不明）。ABBは、次の世代なら0.5〜0.75に届くと見込んでいました。
 
-筆者はXで、「全体の体積はそこまで減らない気がする。一番のねらいは、大型の変圧器の供給不足と納期の解消なのか」と質問しました。答えてくださったのは、パワーエレクトロニクス研究者の山本真義先生です。体積については「仰る通り」で、電力装置の体積は**熱と絶縁で決まる**ので、設備の体積はそこまで減らない、とのことでした（2027年1月2日のXの投稿）。
+この点を、あるパワエレの研究者に質問してみました。その方の見方では、電力装置の大きさを決めるのは**熱の逃がし方と絶縁**なので、SSTにしても設備全体はあまり小さくならないそうです。
 
 今のところ、小ささは、まだはっきりした勝ち目ではありません。ただ、これから変わるかもしれません。Microchipの記事は、業界の目標として1 m³あたり1,000 kW、今の約10倍を挙げています。床の面積で測れば、3割減るというHeronや、3分の1から5分の1で済むというSungrowの主張もあります（[Energy-Storage.news](https://www.energy-storage.news/teslas-solid-state-transformer-got-everybodys-attention-how-does-it-compare-to-other-ssts/)）。どれもメーカー側の数字です。
 
 ### 一番のねらいは、納期らしい
 
-では、何がうれしいのか。同じ返事で、山本先生は**納期**が一番のポイントだと答えています。変圧器を油なし（オイルレス）にできるので、**5年かかるものが6か月になりうる**、という見方です。どの大きさの変圧器の話かは、書かれていません。
+では、何がうれしいのか。同じ研究者がいちばんに挙げたのは、**納期**でした。変圧器に油を使わずに済めば、**5年待ちのものが半年ほどになる可能性がある**、という見方です。大型の変圧器の不足について質問した時の答えですが、どの大きさの変圧器の数字かは聞けていません。
 
-高周波にすると変圧器を小さく、油なしにもでき、量産のハードルがとても低くなる、とも書いています（同じ日の、別のXの投稿）。ただし、周波数を上げれば必ず油が消えるわけではありません。さっきのABBのSSTは、9個の変圧器を1つの油のタンクに入れていました（[ABB](https://library.e.abb.com/public/fc192d38056fa3b3c12579f20055483b/11-17%201m211_EN_72dpi.pdf)）。
+変圧器の周波数を上げると、小さくなり、油も省けて、量産しやすくなる。その方はそうも見ています。ただし、周波数を上げれば必ず油が消えるわけではありません。さっきのABBのSSTは、9個の変圧器を1つの油のタンクに入れていました（[ABB](https://library.e.abb.com/public/fc192d38056fa3b3c12579f20055483b/11-17%201m211_EN_72dpi.pdf)）。
 
 テスラの発表にも、近い話が出てきます。今の中くらいの電圧の変圧器は「注文を受けてから作る品」で、変圧器の供給不足が新しい太陽光発電所の足を引っぱっている。Powercoreは1つの標準品を量産で増やす、と書いています（[テスラの発表](https://x.com/Tesla_Megapack/status/2122738271256211706)）。ただ、納期が何か月になるとは書いていません。
 
@@ -263,14 +263,14 @@ Microchipの技術記事によると、1 m³あたりで扱える電力はこう
 
 | 誰の話か | 今までの装置 | SST |
 |---|---|---|
-| 山本先生（X。大型の変圧器についての質問への返事） | 5年 | 6か月が可能 |
+| あるパワエレの研究者（筆者の質問への答え。大型の変圧器の話として） | 5年 | 半年ほどになる可能性 |
 | Heron Power（データセンターの一式。一番長く待つ箱で） | 46週（約11か月） | 24週（約5か月半。自社の説明） |
 | 米エネルギー省（変電所などの大型） | 3年〜最長4年 | （比べていない） |
 | 米エネルギー省（配電用、2024年の値） | 1〜2年か、それ以上。2019年は3〜6か月 | （比べていない） |
 
-（山本先生の2027年1月2日のXの投稿、[Heron Power 技術資料](https://files.heronpower.com/heron-800vdc-blueprint.pdf)、[米エネルギー省](https://www.energy.gov/sites/default/files/2026-03/Distribution-Transformer-Convening-Webinar-Transcript.pdf)）
+（1行目は研究者の個人の見方で、出典となる資料はありません。ほかは[Heron Power 技術資料](https://files.heronpower.com/heron-800vdc-blueprint.pdf)、[米エネルギー省](https://www.energy.gov/sites/default/files/2026-03/Distribution-Transformer-Convening-Webinar-Transcript.pdf)）
 
-SSTの側は、どちらも**半年くらい**です。ただし、これは実績ではありません。山本先生のは「可能」という見方で、Heronのは、量産を始める前のメーカーが自分で示した数字です。
+SSTの側は、どちらも**半年くらい**です。ただし、これは実績ではありません。研究者の数字は「可能性がある」という見方で、Heronのは、量産を始める前のメーカーが自分で示した数字です。
 
 しかも、Heronの資料をよく見ると、ふつうの変圧器だけなら16〜20週で、SSTの24週より**早い**のです。一番長く待つのは、開閉器盤（スイッチと遮断器をまとめた箱）の46〜48週。つまりHeronの言う「早い」は、変圧器が早く来るという話ではなく、**別々に待っていた箱が1つで済む**という話です（筆者の読み）。配電用の変圧器の納期も、2026年3月の時点で、ここ数か月で落ち着いてきたとメーカーが話していました（[米エネルギー省](https://www.energy.gov/sites/default/files/2026-03/Distribution-Transformer-Convening-Webinar-Transcript.pdf)）。
 
@@ -278,7 +278,7 @@ SSTの側は、どちらも**半年くらい**です。ただし、これは実�
 
 ### もう1つの利点は、銅
 
-山本先生は、**銅**もメリットに挙げています。銅の値段が上がっているので、高周波の変圧器で銅の量を減らせるのも効く、という話です（同じ返事）。周波数を上げるほど変圧器が軽くなる、さっきのABBの表とも合います。Powercoreで銅が何kg減るのかは、公表が見つかりませんでした。
+同じ研究者は、**銅**の節約も利点に数えています。銅が値上がりしているので、変圧器を小さくして使う量を減らせるのはありがたい、という見方です。周波数を上げるほど変圧器が軽くなる、さっきのABBの表とも合います。Powercoreで銅が何kg減るのかは、公表が見つかりませんでした。
 
 ## 推理3：0.0001秒で切る遮断器
 
@@ -827,7 +827,6 @@ ABBの電車用SST: 1 kg あたり 0.27 kW
 - [Texas Instruments, 設計例 TIDUFJ2A](https://www.ti.com/lit/ug/tidufj2a/tidufj2a.pdf)
 - [Heron Power, 800 VDC の技術資料](https://files.heronpower.com/heron-800vdc-blueprint.pdf)
 - [Microchip, "How SSTs are Reshaping Data Center Infrastructure"（Bodo's Power Systems 2026年6月号）](https://www.microchip.com/content/dam/mchp/documents/sic/ProductDocuments/SupportingCollateral/How-SSTs-are-Reshaping-Data-Center-Infrastructure.pdf)
-- 山本真義先生のXの投稿2件（2027年1月2日。体積と納期と銅、ABBの電車用SSTの回路）
 - [米国エネルギー省, Distribution Transformer Convening Webinar の書き起こし（2026年3月）](https://www.energy.gov/sites/default/files/2026-03/Distribution-Transformer-Convening-Webinar-Transcript.pdf)
 - [ABB, 電車用の半導体変圧器（PETT）の解説](https://library.e.abb.com/public/fc192d38056fa3b3c12579f20055483b/11-17%201m211_EN_72dpi.pdf)
 - [Electrek, "Tesla's new transformer business started on wrong foot with many top engineers leaving"（2025年9月10日。テスラの変圧器の自社生産）](https://electrek.co/2025/09/10/tesla-new-transformer-business-started-wrong-foot-many-top-engineers-leaving/)
