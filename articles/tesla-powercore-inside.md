@@ -10,17 +10,17 @@ published: false
 
 2026年11月17日、テスラが「Powercore」という箱を発表しました。電力網の高い電圧と、電池やサーバーの低い電圧のあいだに置く装置です。
 
-いままで、この場所には箱が3つ並んでいました。
+いままで、この場所には役目の違う装置が3つ並んでいました。
 
 - **変圧器**: 電圧を上げ下げする。鉄心にコイルを巻いて、油に漬けたタンクが多い
 - **インバータ**: 直流（電池の電気）を、交流（電力網の電気）に直す
 - **遮断器**: 事故が起きたら電気を切る。家のブレーカーの親玉
 
-Powercoreは、この3つを1つの箱にまとめたと言います（[PV Tech](https://www.pv-tech.org/tesla-solid-state-transformer-market-powercore-launch-re-plus-2026/)）。初号機が動くのは2027年の予定です。
+Powercoreは、この3つの働きを1つの箱にまとめたと言います（[テスラの発表](https://x.com/Tesla_Megapack/status/2122738271256211706)）。初号機が動くのは2027年の予定です。
 
 ![箱は3つから1つに](/images/tesla-powercore-inside/three-boxes.png)
 
-報道をまとめると、電池につなぐ場合に2段だった変換が1段になり（[PV Tech](https://www.pv-tech.org/tesla-solid-state-transformer-market-powercore-launch-re-plus-2026/)）、前の方式は損失が2倍あった（[Electrek](https://electrek.co/2026/11/17/tesla-powercore-solid-state-transformer-heron-link/)）、という説明です。すごい話です。でも、ここで引っかかりました。
+テスラの発表によると、電池につなぐ場合に2回だった変換が1回になり、前の方式は損失が2倍あったそうです（[テスラの発表](https://x.com/Tesla_Megapack/status/2122738271256211706)）。すごい話です。でも、ここで引っかかりました。
 
 **変換は、本当に減ったのでしょうか。**
 
@@ -28,7 +28,7 @@ Powercoreは、この3つを1つの箱にまとめたと言います（[PV Tech]
 
 困ったことに、中の回路は公表されていません。そこで今回は、公表されている数字だけを手がかりに、**箱の中身を順番に推理**してみます。
 
-以前の[電力問題の回](https://zenn.dev/ziyun510/articles/ai-datacenter-power-countries)では、AIの計算資源が足りない理由が、実は「電気をつなぐ順番待ち」になっている、という話をしました。電気をつなぐのに要る変圧器も足りず、納期が最長4年に延びた例が報じられています（[ESS News](https://www.ess-news.com/2026/11/19/tesla-unveils-powercore-medium-voltage-power-electronics-platform/)）。Powercoreは、その変圧器を半導体の箱で置き換えようという装置です。
+以前の[電力問題の回](https://zenn.dev/ziyun510/articles/ai-datacenter-power-countries)では、AIの計算資源が足りない理由が、実は「電気をつなぐ順番待ち」になっている、という話をしました。電気をつなぐのに要る変圧器も足りません。2026年3月の米国エネルギー省の説明会では、変電所や発電所に置く大型のもので納期が3年から最長4年に延び、街なかで使う小さめの配電用でも、2024年には1〜2年かそれ以上だったと報告されました（[米エネルギー省](https://www.energy.gov/sites/default/files/2026-03/Distribution-Transformer-Convening-Webinar-Transcript.pdf)）。Powercoreが置き換えようとしているのは、大型のほうではなく、その1つ下、34.5 kVまでの変圧器です。
 
 ### こんな人におすすめ
 
@@ -44,13 +44,15 @@ Powercoreは、この3つを1つの箱にまとめたと言います（[PV Tech]
 - 0.0001秒で電気を切ると、事故の電流はどこまで小さくなるか
 - その遮断器が、ふだん何kWの熱を出すか
 
+後半では、「なぜテスラが、なぜ今、変圧器を自分で作るのか」も考えます。
+
 :::message
 **この記事は推理です。** Powercoreの回路、半導体の種類と仕入れ先、中に並ぶ小さな変換器（セル）の数は、筆者が探した範囲では公表されていません。
 
 - 公表された数字には出典をつけています。ほとんどが**メーカー自身の発表値**で、第三者の測定はまだ見つかりません
 - 計算と推測には「筆者の試算」「筆者の仮定」「筆者の読み」と書いています
 
-テスラ自身の発表文はXの投稿で、筆者は記事を通じて読んでいます。出典は2026年12月31日時点のものです。計算コードは最後に全部載せています。
+出典は2027年1月2日時点で読んだものです。計算コードは最後に全部載せています。
 
 公開されている資料と、教科書にある計算だけで書いた、勉強のための記事です。実際の設備の設計や運転、点検の判断には使わないでください。
 :::
@@ -66,10 +68,13 @@ Powercoreは、この3つを1つの箱にまとめたと言います（[PV Tech]
 | 連続の出力 | 34.5 kVのとき 9 MVA / 7.4 MW |
 | 短時間の出力 | 10 MVA |
 | 効率 | ピークで98.86% |
-| 遮断器 | 半導体式を内蔵。故障を100マイクロ秒で切る |
+| 遮断器 | 半導体式を内蔵。故障を切るのが、ふつうの遮断器より最大1,000倍速い |
 | 整備 | 部品ごとに現地で交換できる |
+| 油 | 燃える油を使わない |
 
-（[Electrek](https://electrek.co/2026/11/17/tesla-powercore-solid-state-transformer-heron-link/)、[Data Center Dynamics](https://www.datacenterdynamics.com/en/news/tesla-unveils-powercore-solid-state-transformer-platform-aimed-at-data-centers/)）
+（[テスラの発表](https://x.com/Tesla_Megapack/status/2122738271256211706)）
+
+これとは別に、故障を**100マイクロ秒**で切るという数字を、業界メディアが伝えています（[Data Center Dynamics](https://www.datacenterdynamics.com/en/news/tesla-unveils-powercore-solid-state-transformer-platform-aimed-at-data-centers/)、[ESS News](https://www.ess-news.com/2026/11/19/tesla-unveils-powercore-medium-voltage-power-electronics-platform/)）。発表文には載っていない数字です。
 
 MWは実際に運ぶ電力、MVAは「電圧×電流」の大きさです。電力網を支えるときは、仕事をしない電流も流すので、MVAのほうが大きくなります。
 
@@ -90,7 +95,7 @@ MWは実際に運ぶ電力、MVAは「電圧×電流」の大きさです。電�
 
 ### 箱を数えると、減っている
 
-いまのテスラの大型蓄電池（Megapack）は、電池の直流を480 Vの交流に直してから、変圧器で電圧を上げます。Powercoreは、電池の直流から高い電圧の交流を、テスラの言い方では「1段で」作ります（[PV Tech](https://www.pv-tech.org/tesla-solid-state-transformer-market-powercore-launch-re-plus-2026/)）。
+いまのテスラの大型蓄電池（Megapack）は、中に入っているインバータが電池の直流を480 Vの交流に直し、そのあと外の変圧器で電圧を上げます。Powercoreは、電池の直流から高い電圧の交流を「1段で」作る、というのがテスラの説明です（[テスラの発表](https://x.com/Tesla_Megapack/status/2122738271256211706)）。
 
 インバータで1回、変圧器で1回。合わせて2回が、1回になった。箱を数えれば、そのとおりです。
 
@@ -123,16 +128,16 @@ Powercoreがどちらの形なのかは公表されていません。「1段」�
 
 つなぐ相手がGPUだと、減る箱はもっと多くなります。
 
-今までのデータセンターでは、変圧器のあとに、停電に備える電源（UPS。交流を直流に直し、また交流に戻す箱）と、サーバーの電源が続きます。Heron Powerは、変圧器も1段と数えて、この流れを4段から2段に減らせると説明しています（[Heron Power 技術資料](https://files.heronpower.com/heron-800vdc-blueprint.pdf)）。残る2段は、SSTと、800 Vをさらに低い電圧に下げるラック（サーバーの棚）の中の電源です。
+今までのデータセンターでは、変圧器のあとに、停電に備える電源（UPS。交流を直流に直し、また交流に戻す箱）と、サーバーの電源が続きます。Heron Powerは、変圧器も1段と数えて、この流れを4段から2段に減らせると説明しています（[Heron Power 技術資料](https://files.heronpower.com/heron-800vdc-blueprint.pdf)）。残る2段は、SSTと、800 Vをさらに低い電圧に下げる、ラック（サーバーの棚）の中の電源です。
 
 では、橋の数はどうでしょう。
 
-| 電力網からGPUの手前まで | 橋の数 |
+| 電力網から、ラックの中で数十Vに下げる所まで | 橋の数 |
 |---|---|
 | 今まで: UPSで2本、サーバーの電源で3本ほど | 約5本 |
 | SST: 箱の中で2〜3本、ラックの中の電源で2本ほど | 4〜5本 |
 
-（筆者の数え方。UPSは、いつも直流に直してから交流に戻す型と仮定。SSTのほうは、停電に備える電池を800 Vの側につなぐ前提）
+（筆者の数え方。UPSは、いつも直流に直してから交流に戻す型と仮定。SSTのほうは、停電に備える電池を800 Vの側につなぐ前提。GPUが実際に使う1 V前後に下げる最後の変換は、どちらにも残るので数えていません）
 
 **減るとしても1本ほど**です。箱ほどには減りません。
 
@@ -140,7 +145,7 @@ Powercoreがどちらの形なのかは公表されていません。「1段」�
 
 ### 「損失は半分」は、比べる相手しだい
 
-では、「前の方式は損失が2倍だった」というテスラの説明（[Electrek](https://electrek.co/2026/11/17/tesla-powercore-solid-state-transformer-heron-link/)）は、うそなのでしょうか。計算してみます。
+では、「前の方式は損失が2倍だった」というテスラの説明（[テスラの発表](https://x.com/Tesla_Megapack/status/2122738271256211706)）は、うそなのでしょうか。計算してみます。
 
 ピーク効率98.86%なら、損失は1.14%。これと、今までの「インバータ×変圧器」を比べます。
 
@@ -207,7 +212,9 @@ Powercoreがどちらの形なのかは公表されていません。「1段」�
 
 （筆者の試算。故障はばらばらに起き、1年間直さないと仮定）
 
-壊れたセルだけを素通りさせて、予備で動き続ける。ストレージのRAIDと同じ考え方です。Heronは1相につき2個まで壊れても動くと公表しています。Powercoreも、予備を内蔵して装置1台で最大99.7%の稼働率だと説明しています（[PV Tech](https://www.pv-tech.org/tesla-solid-state-transformer-market-powercore-launch-re-plus-2026/)）。「部品ごとに現地で交換できる」という公表値も、中身が同じ箱の繰り返しなら納得できます（筆者の読み）。
+壊れたセルだけを素通りさせて、予備で動き続ける。ストレージのRAIDと同じ考え方です。Heronは1相につき2個まで壊れても動くと公表しています。Powercoreも、予備を内蔵して装置1台で最大99.7%の稼働率だと説明しています（[テスラの発表](https://x.com/Tesla_Megapack/status/2122738271256211706)）。「部品ごとに現地で交換できる」という公表値も、中身が同じ箱の繰り返しなら納得できます（筆者の読み）。
+
+ただし、予備のセルで守れるのは、箱の中の故障だけです。電力網そのものが一瞬途切れたら、予備が何個あっても電気は来ません。そちらは**800 Vの側につないだ電池**の役目です。テスラも、データセンターではMegapackを直流の側に直接つなぎ、停電への備えや負荷のゆれをならすのに使うと書いています（[テスラの発表](https://x.com/Tesla_Megapack/status/2122738271256211706)）。中の故障は予備のセルで、外の停電は電池で。2段構えです（筆者の整理）。
 
 ### いちばん難しいのは、たぶん絶縁
 
@@ -219,7 +226,13 @@ Powercoreがどちらの形なのかは公表されていません。「1段」�
 
 周波数を上げれば、変圧器は軽くできます。ABBが鉄道用にまとめた表では、1 kgあたりの出力が50 Hzで450〜530 VA、10 kHzで3,500 VAと、約7倍です（[ABB](https://library.e.abb.com/public/aa540228f875a641c1257ab8003ae5e7/37-40%20sr108_72dpi.pdf)）。周波数は200倍なのに、7倍で止まる。同じ記事は、周波数を上げていくと、大きさを決めるのは鉄心やコイルではなく**絶縁の距離**になる、と説明しています。
 
-だから、「半導体の変圧器は小さい」とも簡単には言えません。Microchipの技術記事によると、1 m³あたりで扱える電力はこうなっています（[Microchip](https://www.microchip.com/content/dam/mchp/documents/sic/ProductDocuments/SupportingCollateral/How-SSTs-are-Reshaping-Data-Center-Infrastructure.pdf)）。
+## 寄り道：ねらいは「小さい」より「早く手に入る」こと？
+
+### 変圧器は縮む。でも、全体はあまり縮まない
+
+中の変圧器が軽くなるなら、装置も小さくなりそうです。でも大事なのは、部品の大きさではなく**全部合わせた大きさ**です。
+
+Microchipの技術記事によると、1 m³あたりで扱える電力はこうなっています（[Microchip](https://www.microchip.com/content/dam/mchp/documents/sic/ProductDocuments/SupportingCollateral/How-SSTs-are-Reshaping-Data-Center-Infrastructure.pdf)）。
 
 | 装置 | 1 m³あたりの電力 |
 |---|---|
@@ -230,7 +243,42 @@ Powercoreがどちらの形なのかは公表されていません。「1段」�
 
 （整流器は、交流を直流に直す箱）
 
-変圧器だけと比べれば、SSTのほうがずっと場所を取ります。周りの箱まで足して、**ようやく同じくらい**。この数字で見る限り、小ささは、まだはっきりした勝ち目ではありません（床の面積では3割減ると言うHeronのような会社もあり、測り方で変わります。[Energy-Storage.news](https://www.energy-storage.news/teslas-solid-state-transformer-got-everybodys-attention-how-does-it-compare-to-other-ssts/)）。ただ、34.5 kVに直接つなげれば、手前の変圧器を1段なくせます。Powercoreが34.5 kVまで受けられるのは、そこに効いてくるのかもしれません（筆者の読み）。
+変圧器だけと比べれば、SSTのほうがずっと場所を取ります。周りの箱まで足して、**ようやく同じくらい**です。
+
+重さでも似た話があります。ABBが電車用に作ったSSTの試作機は、冷却まで入れて4,500 kgで1.2 MW。1 kgあたり約0.27 kWです（筆者の計算）。ABBが書いている当時の「変圧器＋整流器」は1 kgあたり0.2〜0.35 kVAなので、その範囲の中に収まってしまいます（[ABB](https://library.e.abb.com/public/fc192d38056fa3b3c12579f20055483b/11-17%201m211_EN_72dpi.pdf)。こちらの数字に冷却が入っているかは不明）。ABBは、次の世代なら0.5〜0.75に届くと見込んでいました。
+
+筆者はXで、「全体の体積はそこまで減らない気がする。一番のねらいは、大型の変圧器の供給不足と納期の解消なのか」と質問しました。答えてくださったのは、パワーエレクトロニクス研究者の山本真義先生です。体積については「仰る通り」で、電力装置の体積は**熱と絶縁で決まる**ので、設備の体積はそこまで減らない、とのことでした（[山本先生の投稿](https://x.com/YamamotoPENU/status/2139275467723247753)）。
+
+今のところ、小ささは、まだはっきりした勝ち目ではありません。ただ、これから変わるかもしれません。Microchipの記事は、業界の目標として1 m³あたり1,000 kW、今の約10倍を挙げています。床の面積で測れば、3割減るというHeronや、3分の1から5分の1で済むというSungrowの主張もあります（[Energy-Storage.news](https://www.energy-storage.news/teslas-solid-state-transformer-got-everybodys-attention-how-does-it-compare-to-other-ssts/)）。どれもメーカー側の数字です。
+
+### 一番のねらいは、納期らしい
+
+では、何がうれしいのか。同じ返事で、山本先生は**納期**が一番のポイントだと答えています。変圧器を油なし（オイルレス）にできるので、**5年かかるものが6か月になりうる**、という見方です（[山本先生の投稿](https://x.com/YamamotoPENU/status/2139275467723247753)）。どの大きさの変圧器の話かは、書かれていません。
+
+高周波にすると変圧器を小さく、油なしにもでき、量産のハードルがとても低くなる、とも書いています（[山本先生の投稿](https://x.com/YamamotoPENU/status/2139258369840140712)）。ただし、周波数を上げれば必ず油が消えるわけではありません。さっきのABBのSSTは、9個の変圧器を1つの油のタンクに入れていました（[ABB](https://library.e.abb.com/public/fc192d38056fa3b3c12579f20055483b/11-17%201m211_EN_72dpi.pdf)）。
+
+テスラの発表にも、近い話が出てきます。今の中くらいの電圧の変圧器は「注文を受けてから作る品」で、変圧器の供給不足が新しい太陽光発電所の足を引っぱっている。Powercoreは1つの標準品を量産で増やす、と書いています（[テスラの発表](https://x.com/Tesla_Megapack/status/2122738271256211706)）。ただ、納期が何か月になるとは書いていません。
+
+そして、何年が何か月になるのかは、**どの変圧器と比べるか**で大きく変わります。
+
+| 誰の話か | 今までの装置 | SST |
+|---|---|---|
+| 山本先生（X。大型の変圧器についての質問への返事） | 5年 | 6か月が可能 |
+| Heron Power（データセンターの一式。一番長く待つ箱で） | 46週（約11か月） | 24週（約5か月半。自社の説明） |
+| 米エネルギー省（変電所などの大型） | 3年〜最長4年 | （比べていない） |
+| 米エネルギー省（配電用、2024年の値） | 1〜2年か、それ以上。2019年は3〜6か月 | （比べていない） |
+
+（[山本先生の投稿](https://x.com/YamamotoPENU/status/2139275467723247753)、[Heron Power 技術資料](https://files.heronpower.com/heron-800vdc-blueprint.pdf)、[米エネルギー省](https://www.energy.gov/sites/default/files/2026-03/Distribution-Transformer-Convening-Webinar-Transcript.pdf)）
+
+SSTの側は、どちらも**半年くらい**です。ただし、これは実績ではありません。山本先生のは「可能」という見方で、Heronのは、量産を始める前のメーカーが自分で示した数字です。
+
+しかも、Heronの資料をよく見ると、ふつうの変圧器だけなら16〜20週で、SSTの24週より**早い**のです。一番長く待つのは、開閉器盤（スイッチと遮断器をまとめた箱）の46〜48週。つまりHeronの言う「早い」は、変圧器が早く来るという話ではなく、**別々に待っていた箱が1つで済む**という話です（筆者の読み）。配電用の変圧器の納期も、2026年3月の時点で、ここ数か月で落ち着いてきたとメーカーが話していました（[米エネルギー省](https://www.energy.gov/sites/default/files/2026-03/Distribution-Transformer-Convening-Webinar-Transcript.pdf)）。
+
+もう1つ。送電線のもっと高い電圧を34.5 kVに下ろす、変電所の大きな変圧器は、Powercoreを置いても残ります。エネルギー省が3年から最長4年と言ったのは、この仲間です。代わりに、34.5 kVを13.8 kVに下げる変圧器なら1段なくせます。行列の全部ではなく、一部が消えるわけです（筆者の読み）。
+
+### もう1つの利点は、銅
+
+山本先生は、**銅**もメリットに挙げています。銅の値段が上がっているので、高周波の変圧器で銅の量を減らせるのも効く、という話です（[山本先生の投稿](https://x.com/YamamotoPENU/status/2139275467723247753)）。周波数を上げるほど変圧器が軽くなる、さっきのABBの表とも合います。Powercoreで銅が何kg減るのかは、公表が見つかりませんでした。
 
 ## 推理3：0.0001秒で切る遮断器
 
@@ -253,7 +301,7 @@ Powercoreがどちらの形なのかは公表されていません。「1段」�
 
 機械式は、金属の接点をばねで引き離します。物が動くので、どうしても数十ミリ秒かかります。その間、12 kAが何往復もします。
 
-半導体は、物が動きません。12 kAに育つ前の、ふだんの山（約0.21 kA）に毛が生えたくらいの電流で切れます。部品を熱で壊す力の目安は「電流の2乗×時間」です。これを比べると、**100万倍以上**の差になります（筆者の試算）。テスラの「最大1,000倍速い」という説明（[Electrek](https://electrek.co/2026/11/17/tesla-powercore-solid-state-transformer-heron-link/)）も、75ミリ秒と100マイクロ秒を比べれば750倍なので、桁として無理はありません。
+半導体は、物が動きません。12 kAに育つ前の、ふだんの山（約0.21 kA）に毛が生えたくらいの電流で切れます。部品を熱で壊す力の目安は「電流の2乗×時間」です。これを比べると、**100万倍以上**の差になります（筆者の試算）。テスラも「故障のエネルギーを大きく減らせる」と書いています。「最大1,000倍速い」という説明（[テスラの発表](https://x.com/Tesla_Megapack/status/2122738271256211706)）も、75ミリ秒と100マイクロ秒を比べれば750倍なので、桁として無理はありません。
 
 ### 100マイクロ秒のほとんどは、「待ち」の時間
 
@@ -280,7 +328,7 @@ SiCの半導体は、自分自身がショートすると、もっと短い時�
 | B. ふだんは機械の接点に流し、事故のときだけ半導体に移す | ふだんの損失が小さい | 接点が開くのを待つ。ABBの直流送電用の例では2ミリ秒（[ABB](https://library.e.abb.com/public/3b6db5ddd75590bfc1257ba50027f74d/06-13%202m309_EN_72dpi.pdf)）。電圧が低ければもっと速くできても、金属を動かす以上、100マイクロ秒は厳しい（筆者の読み） |
 | C. いつも半導体に流し、半導体だけで切る | 100マイクロ秒に間に合う | 通すだけで損をする |
 
-Aは、原理としてはちゃんと成り立ちます（あとで1968年の特許が出てきます）。でも、報道は半導体の遮断器を**内蔵した部品として**、わざわざ名前を挙げて書いています（[Electrek](https://electrek.co/2026/11/17/tesla-powercore-solid-state-transformer-heron-link/)など）。もっとも、名前だけでは決められません。変換器が遮断器の働きも兼ねる、と読める書き方もあるからです（[PV Tech](https://www.pv-tech.org/tesla-solid-state-transformer-market-powercore-launch-re-plus-2026/)）。それでも、100マイクロ秒という遮断器だけの性能をわざわざ発表しているので、専用の部品がいるほうに傾きます。それに、遮断器にいちばん働いてほしいのは、変換器が壊れたときです。壊れた本人に、自分を切り離してもらうのは心もとない。
+Aは、原理としてはちゃんと成り立ちます（あとで1968年の特許が出てきます）。しかもテスラの発表には、「変圧器、遮断器、インバータの**働きを**1つの箱にまとめた」という、兼用とも読める一文があります。その一方で、「中電圧の半導体の遮断器を**内蔵**している」とも書いています（[テスラの発表](https://x.com/Tesla_Megapack/status/2122738271256211706)）。わざわざ内蔵と書くなら、専用の部品がいるほうに傾きます（筆者の読み）。それに、遮断器にいちばん働いてほしいのは、変換器が壊れたときです。壊れた本人に、自分を切り離してもらうのは心もとない。
 
 筆者の読みは**C**です。変換器とは別に、半導体だけの遮断器がいる。加えて、点検のときに確実に切り離すための機械式の断路器（目に見えるすき間を空けるスイッチ）が付いているはずです。半導体は、オフにしてもわずかに電気が漏れるので、人が触る前の「絶対に切れている」には使えないからです。
 
@@ -302,17 +350,64 @@ Cの弱点を計算します。
 
 つまり、この遮断器のすごさは「速く切れること」だけではありません。**速く切れるのに、ふだんは邪魔をしない**こと。そして、それだけの数の半導体を、値段の合う形で積めることです。競合のHeronは、高い電圧の側をヒューズと断路器で守り、半導体の遮断器は低い電圧の出口にだけ付けています（[Heron Power 技術資料](https://files.heronpower.com/heron-800vdc-blueprint.pdf)）。どちらが得かは、まだ決着がついていません。
 
-## 推理4：半導体は、どこから来るのか
+## 推理4：なぜテスラが、なぜ今、自分で作るのか
 
-ここまで来ると、当然の疑問が出ます。それだけの半導体を、誰が作るのか。
+中身がだいたい見えたところで、もっと手前の疑問です。車と電池の会社が、なぜ変圧器まで自分で作るのでしょう。
 
-結論から言うと、**わかりませんでした**。
+### 腑に落ちたのは、納期だった
 
-- Powercoreの半導体の仕入れ先は、公表が見つからない。SSTはふつうSiCを使う（[Electrek](https://electrek.co/2026/11/17/tesla-powercore-solid-state-transformer-heron-link/)）が、Powercoreに何を使うのかは、テスラ自身の説明としては確かめられなかった
-- Heron Powerの仕入れ先も、公表が見つからない
-- 名前が出ているのは、Infineonと組むSolarEdge（[SolarEdge](https://www.nasdaq.com/press-release/solaredge-and-infineon-collaborate-advance-high-efficiency-power-infrastructure-ai)）とDG Matrix（[DG Matrix](https://finance.yahoo.com/sectors/technology/articles/dg-matrix-selects-infineon-key-110000334.html)）など
+テスラのエネルギー部門の責任者は、こう説明しています。電力変換器は全部社内で作っているので、その力を使いたかった。業界にとって新しい技術を、お客さんが安心して採用できる道を作りたかった（[ESS News](https://www.ess-news.com/2026/11/19/tesla-unveils-powercore-medium-voltage-power-electronics-platform/)）。
 
-[テスラを解剖した回](https://zenn.dev/ziyun510/articles/c35fd2121dd738)では、テスラが車のSiCを75%減らすと宣言した話をしました。車で半導体を削る腕を磨いた会社が、今度は半導体を山ほど積む箱を作る。変圧器の「鉄と銅と油の行列」から抜け出せても、「半導体の行列」に並び直すことになるかもしれません（筆者の見立て）。商売の種を探すなら、ここと、絶縁の材料と、避雷器のあたりがおもしろそうです。
+もっともな説明です。でも筆者が腑に落ちたのは、さっきの**納期**の話でした。
+
+テスラの大型蓄電池Megapackは、ふつう、外の変圧器を通して電力網につなぎます。電池をいくら量産しても、変圧器が来なければ動かせない。自分の看板商品の前に、よその会社の行列があるわけです。それなら変圧器ごと自分で作ってしまおう、という発想は自然に見えます。
+
+実際テスラは2025年9月、大型蓄電池の新製品「Megablock」などを発表したときに、変圧器も自分で作ると言っていました（[Electrek](https://electrek.co/2025/09/10/tesla-new-transformer-business-started-wrong-foot-many-top-engineers-leaving/)）。Powercoreは、その次の一手に見えます。
+
+今回の発表にも、Powercoreは「計画をよく足止めする装置」を置き換え、早く動かせる、とあります（[テスラの発表](https://x.com/Tesla_Megapack/status/2122738271256211706)）。ただし、**「納期を縮めるために自分で作る」とはっきり書いた文は、探した範囲では見つかりませんでした**。納期を一番の理由と見るのは、筆者の読みです。
+
+### SiCは、部品を小さくする主役になるか
+
+変圧器を、鉄と油の大きな注文品から、量産できる小さな部品に変える。そのためには周波数を上げます。ここで効いてくるのが半導体です。
+
+スイッチは、切り替えるたびに少し熱を出します。1秒に切り替える回数を増やせば、熱も増える。高い電圧に耐えるシリコンの半導体（IGBT）は、この熱が大きく、速く切り替えるのが苦手です。
+
+3.3 kVの部品どうしで比べると、SiCは切り替えの損失が**80〜90%少ない**と、SiCを売るメーカーと大学の技術者らが2018年に報告しています。電力網につなぐ変換器の例では、**5〜9倍速く**切り替えられるという計算です（[EE Power](https://eepower.com/technical-articles/33kv-full-sic-mosfets-toward-high-performance-traction-inverters/)）。
+
+実際の設計も、同じ向きに動いています。
+
+| | 半導体 | 中の変圧器の周波数 |
+|---|---|---|
+| ABBの電車用SST（2012年） | シリコンのIGBT | 1.75 kHz |
+| TIの設計例 | SiC | 100 kHz |
+
+（[ABB](https://library.e.abb.com/public/fc192d38056fa3b3c12579f20055483b/11-17%201m211_EN_72dpi.pdf)、[TI TIDUFJ2A](https://www.ti.com/lit/ug/tidufj2a/tidufj2a.pdf)。ABBは1セル約150 kW、TIは50 kWで、回路の形も違います。差の全部が半導体のおかげではありません）
+
+だから筆者は、SSTの電力網の側では、**SiCが主流になる**と見ています。ただし、2つ断りが要ります。
+
+1つ目。**周波数を上げても、小さくならない部品があります**。60 Hzの交流を1相だけで見ると、電力は1秒に120回、強くなったり弱くなったりします。セルは1相ぶんずつ受け持つので、この波を、中のコンデンサ（電気を一時的にためる部品）で受け止めます。
+
+その量は、9 MVAをめいっぱい流すとき、1セルで約530 J（ジュール。エネルギーの単位）。中の変圧器が100 kHzの1周期で運ぶのは約1.6 Jなので、300倍以上です（筆者の試算）。この530 Jは、半導体をどれだけ速くしても減りません。電力網の周波数で決まるからです。TIの設計例も、この波を変圧器の側へ流さないために、コンデンサをその大きさにした、と書いています（[TI TIDUFJ2A](https://www.ti.com/lit/ug/tidufj2a/tidufj2a.pdf)）。
+
+2つ目。**全部がSiCになるわけでもありません**。ラックの中で800 Vを数十V以下に下げる所では、もう1つの新しい半導体、GaN（窒化ガリウム）が有力です。電力網の側はSiC、ラックの中はGaN、というすみ分けを予想する記事もあります（[Materials Dispatch](https://www.materialsdispatch.com/en/blog/tech-deep-dive-gallium-nitride-vs-silicon-carbide)）。
+
+### だから、今だった
+
+SSTという考えは、昔からあります。それがなぜ今なのか。筆者には、3つが同時にそろったからに見えます。
+
+- **納期**: 変圧器が足りず、待つこと自体が損になった
+- **SiC**: 高い電圧を速く切り替えられる半導体が、買える値段に近づいた
+- **行き先**: AIデータセンターが、800 Vの直流を欲しがりはじめた
+
+値段の話には続きがあります。中国の大手TanKeBlueのSiC基板（チップを作る元になる、薄い円盤）は、2023年から2025年で、8インチが79%、6インチが約65%下がりました。作りすぎで、2025年には原価を割っています。
+
+ところが2026年は、部品のほうが値上がりに転じました。高い電圧のモジュール（チップを組み込んだ部品）などで、15%を超える値上げが伝えられています。組み立て工場の取り合いや、AIデータセンターの需要が背景だそうです。基板そのものは、5月末の時点では、まだはっきり上がっていません（[eefocus](https://global.eefocus.com/article/sic-industry-rebounds-price-hikes-chinese-players-breakthroughs-and-ai-data-center-demand.html)）。
+
+変圧器の行列から抜け出しても、今度は**半導体の行列**に並び直すことになるかもしれません（筆者の読み）。
+
+では、その半導体を誰が作るのか。**わかりませんでした**。SSTはふつうSiCを使います（[Electrek](https://electrek.co/2026/11/17/tesla-powercore-solid-state-transformer-heron-link/)）が、Powercoreに何を使い、どこから買うのかは、公表が見つかりません。Heronは、SiCを使うことまではわかっていますが、仕入れ先は明かしていません（[Power Electronics News](https://www.powerelectronicsnews.com/real-world-solid-state-transformers-overcome-barriers-to-meet-adoption-needs-of-ac-and-dc-networks/)）。名前が出ているのは、Infineonと組むSolarEdge（[SolarEdge](https://www.nasdaq.com/press-release/solaredge-and-infineon-collaborate-advance-high-efficiency-power-infrastructure-ai)）やDG Matrix（[DG Matrix](https://finance.yahoo.com/sectors/technology/articles/dg-matrix-selects-infineon-key-110000334.html)）などです。
+
+[テスラを解剖した回](https://zenn.dev/ziyun510/articles/c35fd2121dd738)では、テスラが車のSiCを75%減らすと宣言した話をしました。車で半導体を削る腕を磨いた会社が、今度は半導体を山ほど積む箱を作る。商売の種を探すなら、ここと、絶縁の材料と、避雷器のあたりがおもしろそうです。
 
 ## 昔の技術が、形を変えて生きる
 
@@ -322,7 +417,11 @@ Cの弱点を計算します。
 - **1994年**: ハモンドが、低い電圧のセルを積んで高い電圧を作るモータ用の駆動装置の特許を出願しました（[US5625545](https://patents.google.com/patent/US5625545)）。壊れたセルを素通りさせて動き続ける工夫も、本人があとで語っています（[Control Design](https://www.controldesign.com/articles/2016/peter-hammond-recalls-the-birth-of-the-medium-voltage-drive)）
 - **2012年**: ABBが、15 kVの電車の線から電気を取る半導体の変圧器を機関車に載せて、スイスで走らせました。セルは9段で、うち1段は**予備**でした（[ABB](https://library.e.abb.com/public/fc192d38056fa3b3c12579f20055483b/11-17%201m211_EN_72dpi.pdf)）
 
-58年前に、箱の設計図の骨組みはありました。足りなかったのは、高い電圧に耐えて、速く切れて、損の少ない半導体です。ABBの機関車はシリコンの半導体で、効率の目標は95%超でした。それがSiCの時代になって、電力網の入口でふつうの変圧器と競えるところまで来た（筆者の読み）。新しいアイデアというより、**古いアイデアに、やっと材料が追いついた**のだと思います。
+いちばんおもしろいのは、さっきの「小さくならないコンデンサ」の逃げ道です。電力網の交流を、いったん直流にためず、そのまま高い周波数に刻む回路があります。**マトリックスコンバータ**と呼ばれ、昔から研究されてきました。1968年の特許の回路も、交流をそのまま刻む、この仲間に見えます（筆者の読み）。
+
+これなら、セルの中に大きなコンデンサが要りません。波は消えるのではなく、変圧器の向こう側へ流れます。そこで3相ぶんを足し合わせると、山と谷が打ち消し合って、ほぼ平らになります。その代わり、両方の向きの電圧を止められるスイッチが要ります。半導体を2個ずつ組にして作るので、手間は増えます。Microchipは、SiCの進歩のおかげで、この方式が大電力のSSTに使えるようになってきたと書いています（[Microchip](https://www.microchip.com/content/dam/mchp/documents/sic/ProductDocuments/SupportingCollateral/How-SSTs-are-Reshaping-Data-Center-Infrastructure.pdf)）。Powercoreがこの方式かどうかは、もちろんわかりません。
+
+60年近く前に、箱の設計図の骨組みはありました。足りなかったのは、高い電圧に耐えて、速く切れて、損の少ない半導体です。新しいアイデアというより、**古いアイデアに、やっと材料が追いついた**のだと思います。
 
 ## まとめ：筆者が描いた、箱の中身
 
@@ -343,8 +442,11 @@ Cの弱点を計算します。
 - 電池をつなぐなら、減ったのは箱の数。半導体の橋は1本から2〜3本に増えている可能性が高い
 - データセンターなら、UPSなどの箱が減る。ただし半導体の橋は約5本から4〜5本で、あまり変わらない（筆者の数え方）
 - 「損失は半分」は比べる相手しだいで、筆者の試算では1.1〜2.2倍
-- それでも、何本もの橋を合計98.86%でこなし、0.0001秒で切る遮断器まで同じ箱に入れたのなら、すごいのはそちら
-- ただし、数字はどれもメーカーの発表値。答え合わせは、2027年に初号機が動いてから
+- 一番のねらいは、小ささよりも納期らしい。ただし、どの変圧器と比べるかで答えが変わり、変圧器だけならふつうの品のほうが早いという数字もある。銅を減らせるのも利点
+- テスラが今、自分で作るのは、変圧器の納期、SiC、800 Vの需要が同時にそろったから（筆者の読み。テスラは「早く動かせる」と言っているが、自分で作る理由が納期だとは書いていない）
+- SSTの電力網の側では、SiCが主流になりそう（筆者の読み）。ただし、コンデンサのように、速くしても小さくならない部品は残る
+- 何本もの橋を合計98.86%でこなし、0.0001秒で切る遮断器まで同じ箱に入れたのなら、すごいのはそちら
+- ただし、性能の数字はどれもメーカーの発表値。答え合わせは、2027年に初号機が動いてから
 
 :::message
 **SST（半導体の変圧器）のニュースを読むときの確認リスト**
@@ -355,6 +457,8 @@ Cの弱点を計算します。
 - 遮断の時間は、どの強さの電力網で、何から何までか
 - セルがいくつ壊れても動くのか
 - 半導体の仕入れ先は決まっているのか
+- 「小さい」は、変圧器だけの話か、装置全体の話か
+- 「納期が短い」は、どの大きさの変圧器と比べているか
 :::
 
 答えの一部でも公表されたら、この推理のどこが外れたかを書き足します。
@@ -537,6 +641,29 @@ print(f"並列なしの残り {rest/1e3:.0f} kW（運ぶ電力の {rest/P_MAX*10
 i_p = P_MAX / (math.sqrt(3) * V_LL)
 print(f"7.4 MW だけを運ぶとき: {i_p:.0f} A、並列なしで {breaker_loss(1, i=i_p)/1e3:.0f} kW")
 
+# ---------------------------------------------------------------
+# 8. 装置全体の重さ（ABBの電車用SST。1.2 MW、冷却込み 4,500 kg）と、納期の換算
+# ---------------------------------------------------------------
+print("\n== 8. 全体の重さと納期 ==")
+print(f"ABBの電車用SST: 1 kg あたり {1.2e6/4500/1e3:.2f} kW")
+for w in (46, 24):
+    print(f"{w} 週 = {w*7/(365.25/12):.1f} か月")
+
+# ---------------------------------------------------------------
+# 9. SiC で小さくなる部品と、ならない部品
+#    切り替えの損失が 80〜90 % 減ると、同じ熱のまま何倍速く切り替えられるか。
+#    1セルは1相ぶんを受け持つので、電力は系統の2倍の周波数で波打つ。
+#    その波の山と谷の差（エネルギー）= 1セルの皮相電力 ÷ 系統の角周波数
+# ---------------------------------------------------------------
+print("\n== 9. 速くすると小さくなる部品、ならない部品 ==")
+for cut in (0.80, 0.90):
+    print(f"切り替えの損失が {cut*100:.0f} % 減る → 同じ熱なら {1/(1-cut):.0f} 倍の速さ")
+F_HF = 100e3       # 中の変圧器の周波数（TIの設計例と同じと仮定）[Hz]
+e_line = S_MAX / (3 * N_CELL) / W
+e_hf = P_MAX / (3 * N_CELL) / F_HF
+print(f"コンデンサが受け止める波 1セル {e_line:.0f} J（半導体の速さに関係なし）")
+print(f"変圧器が {F_HF/1e3:.0f} kHz の1周期で運ぶ量 1セル {e_hf:.1f} J、比は約 {e_line/e_hf:.0f} 倍")
+
 
 # ---------------------------------------------------------------
 # グラフ（matplotlib があるときだけ）
@@ -676,12 +803,23 @@ if __name__ == "__main__":
 15 並列: 2160 個、2.2 kW、全体の損失の 3 %、運ぶ電力の 0.03 %
 並列なしの残り 53 kW（運ぶ電力の 0.7 %）
 7.4 MW だけを運ぶとき: 124 A、並列なしで 22 kW
+
+== 8. 全体の重さと納期 ==
+ABBの電車用SST: 1 kg あたり 0.27 kW
+46 週 = 10.6 か月
+24 週 = 5.5 か月
+
+== 9. 速くすると小さくなる部品、ならない部品 ==
+切り替えの損失が 80 % 減る → 同じ熱なら 5 倍の速さ
+切り替えの損失が 90 % 減る → 同じ熱なら 10 倍の速さ
+コンデンサが受け止める波 1セル 531 J（半導体の速さに関係なし）
+変圧器が 100 kHz の1周期で運ぶ量 1セル 1.6 J、比は約 323 倍
 ```
 :::
 
 ## 参考
 
-- [PV Tech, "Tesla enters solid-state transformer market with Powercore launch at RE+ 2026"](https://www.pv-tech.org/tesla-solid-state-transformer-market-powercore-launch-re-plus-2026/)
+- [Tesla Megapack, "The Future Runs on Powercore"（X、2026年11月17日）](https://x.com/Tesla_Megapack/status/2122738271256211706)
 - [Electrek, "Tesla unveils 7.4 MW Powercore to take on ex-exec Baglino's Heron Link"（2026年11月17日）](https://electrek.co/2026/11/17/tesla-powercore-solid-state-transformer-heron-link/)
 - [Data Center Dynamics, "Tesla unveils Powercore solid-state transformer platform aimed at data centers"](https://www.datacenterdynamics.com/en/news/tesla-unveils-powercore-solid-state-transformer-platform-aimed-at-data-centers/)
 - [ESS News, "Tesla unveils Powercore medium-voltage power electronics platform"（2026年11月19日）](https://www.ess-news.com/2026/11/19/tesla-unveils-powercore-medium-voltage-power-electronics-platform/)
@@ -689,6 +827,14 @@ if __name__ == "__main__":
 - [Texas Instruments, 設計例 TIDUFJ2A](https://www.ti.com/lit/ug/tidufj2a/tidufj2a.pdf)
 - [Heron Power, 800 VDC の技術資料](https://files.heronpower.com/heron-800vdc-blueprint.pdf)
 - [Microchip, "How SSTs are Reshaping Data Center Infrastructure"（Bodo's Power Systems 2026年6月号）](https://www.microchip.com/content/dam/mchp/documents/sic/ProductDocuments/SupportingCollateral/How-SSTs-are-Reshaping-Data-Center-Infrastructure.pdf)
+- [山本真義先生のXの投稿（2027年1月2日、体積と納期と銅）](https://x.com/YamamotoPENU/status/2139275467723247753)、[同（ABBの電車用SSTの回路）](https://x.com/YamamotoPENU/status/2139258369840140712)
+- [米国エネルギー省, Distribution Transformer Convening Webinar の書き起こし（2026年3月）](https://www.energy.gov/sites/default/files/2026-03/Distribution-Transformer-Convening-Webinar-Transcript.pdf)
+- [ABB, 電車用の半導体変圧器（PETT）の解説](https://library.e.abb.com/public/fc192d38056fa3b3c12579f20055483b/11-17%201m211_EN_72dpi.pdf)
+- [Electrek, "Tesla's new transformer business started on wrong foot with many top engineers leaving"（2025年9月10日。テスラの変圧器の自社生産）](https://electrek.co/2025/09/10/tesla-new-transformer-business-started-wrong-foot-many-top-engineers-leaving/)
+- [Power Electronics News, "Real-World Solid-State Transformers"（各社のSSTとSiC）](https://www.powerelectronicsnews.com/real-world-solid-state-transformers-overcome-barriers-to-meet-adoption-needs-of-ac-and-dc-networks/)
+- [Materials Dispatch, "GaN vs SiC: Which Wins for AI Servers, EVs and Chargers?"](https://www.materialsdispatch.com/en/blog/tech-deep-dive-gallium-nitride-vs-silicon-carbide)
+- [EE Power, "3.3kV Full SiC MOSFETs"（SiCとシリコンの損失の比較）](https://eepower.com/technical-articles/33kv-full-sic-mosfets-toward-high-performance-traction-inverters/)
+- [eefocus, "SiC Industry Rebounds"（2026年7月22日。SiC基板の値下がりと、部品の値上げ）](https://global.eefocus.com/article/sic-industry-rebounds-price-hikes-chinese-players-breakthroughs-and-ai-data-center-demand.html)
 - [W. McMurray, US3517300 "Power converter circuits having a high frequency link"（1970年成立）](https://patents.google.com/patent/US3517300)
 - [P. W. Hammond, US5625545 "Medium voltage PWM drive and method"（1997年成立）](https://patents.google.com/patent/US5625545)
 - 本連載: [AIデータセンターは発電所を何基食べるのか](https://zenn.dev/ziyun510/articles/ai-datacenter-power-countries)、[テスラを解剖したら、ロボットの電源の教科書だった](https://zenn.dev/ziyun510/articles/c35fd2121dd738)、[ロボットはなぜ48Vなのか](https://zenn.dev/ziyun510/articles/humanoid-48v)、[止めたら電源が落ちた](https://zenn.dev/ziyun510/articles/bf90cc9bef8b3e)
